@@ -12,7 +12,6 @@ package main
 import (
 	"context"
 	"errors"
-	"fmt"
 	"net/http"
 
 	"github.com/ggicci/httpin"
@@ -28,8 +27,6 @@ func BindInput(inputStruct interface{}) gin.HandlerFunc {
 
 	return func(c *gin.Context) {
 		input, err := engine.Decode(c.Request)
-		fmt.Printf("input: %v, err: %v\n", input, err)
-
 		if err != nil {
 			var invalidFieldError *httpin.InvalidFieldError
 			if errors.As(err, &invalidFieldError) {
