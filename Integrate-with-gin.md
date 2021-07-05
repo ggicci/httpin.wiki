@@ -18,7 +18,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Input instances an httpin engine for a input struct as a gin middleware.
+// BindInput instances an httpin engine for a input struct as a gin middleware.
 func BindInput(inputStruct interface{}) gin.HandlerFunc {
 	engine, err := httpin.New(inputStruct)
 	if err != nil {
