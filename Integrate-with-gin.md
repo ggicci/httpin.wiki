@@ -133,7 +133,7 @@ curl -sL -H"x-api-token: abc" "http://localhost:8080/users?is_member=yes&per_pag
     "error": "strconv.ParseBool: parsing \"yes\": invalid syntax",
     "field": "IsMember",
     "source": "form",
-    "value": null
+    "value": "yes"
 }
 ```
 
