@@ -76,7 +76,9 @@ func main() {
 }
 ```
 
-## Test output
+<details>
+<summary>CLICK ME TO SEE CURL TEST OUTPUT</summary>
+<p>
 
 ```bash
 curl -sL http://localhost:8080/users
@@ -136,4 +138,4 @@ curl -sL -H"x-api-token: abc" "http://localhost:8080/users?is_member=yes&per_pag
     "value": "yes"
 }
 ```
-
+</p></details>
