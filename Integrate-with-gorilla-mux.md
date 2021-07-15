@@ -5,8 +5,10 @@
 Use a "path" directive to extract path variables from `mux.Vars`:
 
 ```go
-// Register "path" directive executor.
-httpin.UseGorillaMux("path", mux.Vars)
+func init() {
+	// Register an executor named "path" to call get key values from `mux.Vars` on your behalf.
+	httpin.UseGorillaMux("path", mux.Vars)
+}
 
 // Define your input struct.
 type GetPostOfUserInput struct {
