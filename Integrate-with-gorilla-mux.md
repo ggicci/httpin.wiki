@@ -10,9 +10,9 @@ func init() {
 	httpin.UseGorillaMux("path", mux.Vars)
 }
 
-// Define your input struct.
+
 type GetPostOfUserInput struct {
-	Username string `in:"path=username"`
+	Username string `in:"path=username"` // equivalent to `mux.Vars(r)["username"]`
 	PostID   int64  `in:"path=pid"`
 }
 ```
