@@ -3,7 +3,7 @@ https://github.com/go-chi/chi
 > lightweight, idiomatic and composable router for building Go HTTP services
 
 
-## Use `With` method to bring the power from httpin
+## Use `With` method to involve the middleware
 
 
 ```go
@@ -112,5 +112,6 @@ curl -sL -H"x-api-token: abc" "http://localhost:8080/users?is_member=yes&per_pag
 }
 ```
 
+## TODO: use "path" directive to extract values from chi.URLParam
 
-
+See https://github.com/ggicci/httpin/issues/1
