@@ -51,7 +51,9 @@ func main() {
 }
 ```
 
-## Test output
+<details>
+<summary>CLICK ME TO SEE CURL TEST OUTPUT</summary>
+<p>
 
 ```bash
 curl -sL http://localhost:8080/users
@@ -112,6 +114,31 @@ curl -sL -H"x-api-token: abc" "http://localhost:8080/users?is_member=yes&per_pag
 }
 ```
 
-## TODO: use "path" directive to extract values from chi.URLParam
 
-See https://github.com/ggicci/httpin/issues/1
+</p></details>
+
+## Bring `chi.URLParam` to httpin by calling `UseGochiURLParam`
+
+```go
+func init() {
+	// Register an executor named "gochi" to extract key values from `chi.URLParam`.
+	httpin.UseGochiURLParam("gochi", chi.URLParam)
+}
+
+type GetArticleOfUserInput struct {
+	Author    string `in:"gochi=author"`  // equivalent to chi.URLParam("author")
+	ArticleID int64  `in:"gochi=articleID"`
+}
+
+func GetArticleOfUser(rw http.ResponseWriter, r *http.Request) {
+	var input = r.Context().Value(Input).(*GetArticleOfUserInput)
+	// ...
+}
+
+func main() {
+	r := chi.NewRouter()
+	r.With(httpin.NewInput()).Get("/{author}/p/{articleID}", GetArticleOfUser)
+	// ...
+}
+```
+
