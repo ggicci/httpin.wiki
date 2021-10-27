@@ -1,1 +1,1 @@
-Welcome to the httpin wiki!
+Please visit https://ggicci.github.io/httpin/ for the documentation.
